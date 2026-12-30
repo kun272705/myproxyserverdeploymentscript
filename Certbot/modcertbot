@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -euo pipefail
+
+dirlist = (
+	/etc/letsencrypt/
+	/var/lib/letsencrypt/
+	/var/log/letsencrypt/
+)
+
+for dir in ${dirlist[@]}; do
+
+	chown -R root:root "$dir"
+
+done
+
