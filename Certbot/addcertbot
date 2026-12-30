@@ -1,0 +1,20 @@
+#!/bin/bash
+
+set -euo pipefail
+
+su - rocky -c "python -m ensurepip --default-pip --user"
+
+su - rocky -c "pip install certbot --user"
+
+dirlist=(
+	/etc/letsencrypt/
+	/var/lib/letsencrypt/
+	/var/log/letsencrypt/
+)
+
+for dir in ${dirlist[@]}; do
+
+	chown -R rocky:rocky "$dir"
+
+done
+
