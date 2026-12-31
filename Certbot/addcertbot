@@ -10,9 +10,12 @@ dirlist=(
 	/etc/letsencrypt/
 	/var/lib/letsencrypt/
 	/var/log/letsencrypt/
+	/usr/share/nginx/html/.well-known/acme-challenge/
 )
 
 for dir in ${dirlist[@]}; do
+
+	mkdir -p "$dir"
 
 	chown -R rocky:rocky "$dir"
 
